@@ -30,6 +30,16 @@ print(f"Registering {API_YAML} on {target['name']} ({target['host']})")
 
 runtimeTarget.signIn(target)
 
+def failure(what, resp):
+    """Stop with what failed and LWW's answer."""
+    sys.exit(f"FAILED {what}: {resp.status_code} {resp.text.strip()}")
+
+def withId(value):
+    """pathWithId as LWW returns it (Y/N, or a boolean) -> True/False."""
+    if isinstance(value, str):
+        return value.strip().upper() in ("Y", "YES", "TRUE", "1")
+    return bool(value)
+
 def getAPIPaths(idAPI):
     # LWW returns at most 20 paths per call; APIPath_start asks for the next page
     myPaths = []
@@ -44,9 +54,7 @@ def getAPIPaths(idAPI):
             break
 
         if (respget.status_code != 200):
-            raise Exception(f'status code {str(respget.status_code)} {respget.text}')
-
-        print(f"{respget.status_code} {respget.text}")
+            failure("listing the paths", respget)
 
         page = json.loads(respget.text).get('APIPath', [])
         # The spec doesn't say whether APIPath_start is inclusive, so skip paths already seen
@@ -66,53 +74,56 @@ def getAPIPaths(idAPI):
     return myPaths
 
 def doStuff():
-    data = {}
-    data['YAMLName'] = f"{target['remoteOASDir'].rstrip('/')}/{API_YAML}"
+    yamlName = f"{target['remoteOASDir'].rstrip('/')}/{API_YAML}"
+    resppost = MyRequests.post(f"{Globals.pathPrefix}/APIYAML", {'YAMLName': yamlName})
+    if (resppost.status_code not in (200, 201)):
+        failure(f"uploading {yamlName}", resppost)
+    myYAML = json.loads(resppost.text)
+    print(f"Uploaded {yamlName}")
 
-    resppost = MyRequests.post(f"{Globals.pathPrefix}/APIYAML", data)
+    resppost = MyRequests.post(f"{Globals.pathPrefix}/APIYAMLParse",
+                               {'ID_APIYAML': myYAML['ID_APIYAML'],
+                                'APIPathPrefix': API_PATH_PREFIX})
+    if (resppost.status_code != 200):
+        failure(f"parsing {API_YAML}", resppost)
 
-    if (resppost.status_code == 201 or resppost.status_code == 200):
-        print(f"{resppost.status_code} {resppost.text}")
+    myPaths = getAPIPaths(myYAML['ID_API'])
+    print(f"Parsed with prefix {API_PATH_PREFIX}: {len(myPaths)} paths\n")
 
-        myYAML = json.loads(resppost.text)
+    # Install every method; a failure is reported with LWW's answer and the
+    # rest still goes on
+    installed, failed = 0, []
+    for APIPath in myPaths:
+        respget = MyRequests.get(f"{Globals.pathPrefix}/APIMethod?ID_APIPath={APIPath['ID_APIPath']}")
 
-        data = {}
-        data['ID_APIYAML'] = myYAML['ID_APIYAML']
-        data['APIPathPrefix'] = API_PATH_PREFIX
+        if (respget.status_code == 404):
+            continue                   # a path without methods
+        if (respget.status_code != 200):
+            print(f"  FAILED       {APIPath['APIPath']}: listing its methods")
+            print(f"               {respget.status_code} {respget.text.strip()}")
+            failed.append(f"{APIPath['APIPath']} (methods)")
+            continue
 
-        resppost = MyRequests.post(f"{Globals.pathPrefix}/APIYAMLParse", data)
+        for APIMethod in json.loads(respget.text)['APIMethod']:
+            method = APIMethod['APIMethod']
+            # LWW keeps a path and its .../{id} variant as one path; the
+            # method says which of the two it is
+            idText = "with ID   " if withId(APIMethod['pathWithId']) else "without ID"
+            resppost = MyRequests.post(f"{Globals.pathPrefix}/APIIST",
+                                       {'ID_API': myYAML['ID_API'],
+                                        'APIPath': APIPath['APIPath'],
+                                        'APIMethod': method,
+                                        'pathWithId': APIMethod['pathWithId']})
+            if (resppost.status_code == 200):
+                print(f"  OK     {method.upper():6} {idText} {APIPath['APIPath']}")
+                installed += 1
+            else:
+                print(f"  FAILED {method.upper():6} {idText} {APIPath['APIPath']}")
+                print(f"               {resppost.status_code} {resppost.text.strip()}")
+                failed.append(f"{method.upper()} {idText.strip()} {APIPath['APIPath']}")
 
-        if (resppost.status_code == 200):
-            print(f"{resppost.status_code} {resppost.text}")
-
-            myPaths = getAPIPaths(myYAML['ID_API'])
-
-            for APIPath in myPaths:
-                respget = MyRequests.get(f"{Globals.pathPrefix}/APIMethod?ID_APIPath={APIPath['ID_APIPath']}")
-
-                if (respget.status_code == 200):
-                    print(f"{respget.status_code} {respget.text}")
-
-                    myMethods = json.loads(respget.text)
-
-                    for APIMethod in myMethods['APIMethod']:
-                        data = {}
-                        data['ID_API'] = myYAML['ID_API']
-                        data['APIPath'] = APIPath['APIPath']
-                        data['APIMethod'] = APIMethod['APIMethod']
-                        data['pathWithId'] = APIMethod['pathWithId']
-
-                        resppost = MyRequests.post(f"{Globals.pathPrefix}/APIIST", data)
-
-                        if (resppost.status_code == 200):
-                            print(f"{resppost.status_code} {resppost.text}")
-                        else:
-                            raise Exception(f'status code {str(resppost.status_code)} {resppost.text}')
-                elif (respget.status_code != 404):
-                    raise Exception(f'status code {str(respget.status_code)} {respget.text}')
-        else:
-            raise Exception(f'status code {str(resppost.status_code)} {resppost.text}')
-    else:
-        raise Exception(f'status code {str(resppost.status_code)} {resppost.text}')
+    print(f"\n{installed} methods installed, {len(failed)} failed")
+    if failed:
+        sys.exit(1)
 
 doStuff()

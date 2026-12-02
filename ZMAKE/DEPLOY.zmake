@@ -76,16 +76,14 @@ DEPLOY_TICK :
 #* Build targets
 $(ddltgts) : $(gitdir)/DDL/$%.sql
 - CALL UNIXCMD0 $(gitdir)/python/profileUSS.sh $(gitdir)/DDL $%.sql+
--               $(gitdir)/envs/$(envl).yaml | +
--               iconv -f 1047 -t 037 -T > /tmp/$%.sql
-- CALL OGETU '/tmp/$%.sql' '$@'
+-               $(gitdir)/envs/$(envl).yaml /tmp/$%.sql
+- CALL OGETU '/tmp/$%.sql' '$@' ISO88591
 - CALL UNIXCMD0 rm /tmp/$%.sql
 
 $(jcltgts) : $(gitdir)/JCL/$%.jcl
 - CALL UNIXCMD0 $(gitdir)/python/profileUSS.sh $(gitdir)/JCL $%.jcl+
--               $(gitdir)/envs/$(envl).yaml | +
--               iconv -f 1047 -t 037 -T > /tmp/$%.jcl
-- CALL OGETU '/tmp/$%.jcl' '$@'
+-               $(gitdir)/envs/$(envl).yaml /tmp/$%.jcl
+- CALL OGETU '/tmp/$%.jcl' '$@' ISO88591
 - CALL UNIXCMD0 rm /tmp/$%.jcl
 
 $(rexxtgts) : $(rexxdir)/$%.rexx
