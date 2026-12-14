@@ -67,7 +67,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1token/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1token/post/x-LWWProcessingSteps
   /me:
     summary: me
     get:
@@ -99,7 +99,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1me/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1me/get/x-LWWProcessingSteps
     put:
       summary: Update own notification settings
       operationId: updateCurrentUser
@@ -153,7 +153,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1me/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1me/put/x-LWWProcessingSteps
   /applications:
     summary: applications
     get:
@@ -204,7 +204,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1applications/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1applications/get/x-LWWProcessingSteps
   /applications/{appID}:
     summary: applications
     get:
@@ -255,7 +255,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1applications~1{appID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1applications~1{appID}/get/x-LWWProcessingSteps
   /environments:
     summary: environments
     get:
@@ -306,7 +306,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1environments/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1environments/get/x-LWWProcessingSteps
     post:
       summary: Add an environment
       operationId: newEnvironment
@@ -360,7 +360,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1environments/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1environments/post/x-LWWProcessingSteps
   /environments/{envID}:
     summary: environments
     get:
@@ -411,7 +411,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1environments~1{envID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1environments~1{envID}/get/x-LWWProcessingSteps
     put:
       summary: Update name, order and promotion gate
       operationId: updateEnvironment
@@ -472,7 +472,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1environments~1{envID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps
     delete:
       summary: Delete an environment without deployments
       operationId: deleteEnvironment
@@ -527,7 +527,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1environments~1{envID}/delete/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1environments~1{envID}/delete/x-LWWProcessingSteps
   /versions:
     summary: versions
     get:
@@ -590,7 +590,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1versions/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1versions/get/x-LWWProcessingSteps
     post:
       summary: Register a version
       operationId: newVersion
@@ -644,7 +644,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1versions/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1versions/post/x-LWWProcessingSteps
   /versions/{versionID}:
     summary: versions
     get:
@@ -695,7 +695,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1versions~1{versionID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1versions~1{versionID}/get/x-LWWProcessingSteps
     put:
       summary: Update a version never used
       operationId: updateVersion
@@ -756,7 +756,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps
     delete:
       summary: Delete a version never used
       operationId: deleteVersion
@@ -811,7 +811,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1versions~1{versionID}/delete/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1versions~1{versionID}/delete/x-LWWProcessingSteps
   /versionRetirements/{versionID}:
     summary: versionRetirements
     post:
@@ -868,7 +868,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1versionRetirements~1{versionID}/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1versionRetirements~1{versionID}/post/x-LWWProcessingSteps
   /variables:
     summary: variables
     get:
@@ -937,7 +937,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1variables/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1variables/get/x-LWWProcessingSteps
     post:
       summary: Add a variable
       operationId: newVariable
@@ -991,7 +991,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1variables/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1variables/post/x-LWWProcessingSteps
   /variables/{varID}:
     summary: variables
     put:
@@ -1054,7 +1054,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1variables~1{varID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps
     delete:
       summary: Delete a variable
       operationId: deleteVariable
@@ -1109,7 +1109,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1variables~1{varID}/delete/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1variables~1{varID}/delete/x-LWWProcessingSteps
   /templates:
     summary: templates
     get:
@@ -1160,7 +1160,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templates/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templates/get/x-LWWProcessingSteps
     post:
       summary: Add a job template, still without JCL
       operationId: newTemplate
@@ -1214,7 +1214,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templates/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templates/post/x-LWWProcessingSteps
   /templates/{templateID}:
     summary: templates
     get:
@@ -1265,7 +1265,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templates~1{templateID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templates~1{templateID}/get/x-LWWProcessingSteps
     put:
       summary: Update name, order and highest RC
       operationId: updateTemplate
@@ -1326,7 +1326,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps
     delete:
       summary: Delete a job template; its history stays
       operationId: deleteTemplate
@@ -1381,7 +1381,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templates~1{templateID}/delete/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templates~1{templateID}/delete/x-LWWProcessingSteps
   /templateRevisions:
     summary: templateRevisions
     get:
@@ -1438,7 +1438,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templateRevisions/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templateRevisions/get/x-LWWProcessingSteps
   /templateJcl/{templateID}:
     summary: templateJcl
     get:
@@ -1495,7 +1495,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templateJcl~1{templateID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templateJcl~1{templateID}/get/x-LWWProcessingSteps
     post:
       summary: Save new JCL as the next revision
       operationId: newTemplateJcl
@@ -1556,7 +1556,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1templateJcl~1{templateID}/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1templateJcl~1{templateID}/post/x-LWWProcessingSteps
   /deployments:
     summary: deployments
     get:
@@ -1662,7 +1662,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1deployments/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1deployments/get/x-LWWProcessingSteps
     post:
       summary: Request a deployment
       operationId: newDeployment
@@ -1716,7 +1716,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1deployments/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1deployments/post/x-LWWProcessingSteps
   /deployments/{deplID}:
     summary: deployments
     get:
@@ -1767,7 +1767,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1deployments~1{deplID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1deployments~1{deplID}/get/x-LWWProcessingSteps
   /cancellations/{deplID}:
     summary: cancellations
     post:
@@ -1830,7 +1830,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps
   /retries/{deplID}:
     summary: retries
     post:
@@ -1893,7 +1893,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps
   /continuations/{deplID}:
     summary: continuations
     post:
@@ -1956,7 +1956,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps
   /deploymentJobs:
     summary: deploymentJobs
     get:
@@ -2007,7 +2007,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1deploymentJobs/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1deploymentJobs/get/x-LWWProcessingSteps
   /deploymentJcl/{deplID}:
     summary: deploymentJcl
     get:
@@ -2064,7 +2064,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1deploymentJcl~1{deplID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1deploymentJcl~1{deplID}/get/x-LWWProcessingSteps
   /deploymentEvents:
     summary: deploymentEvents
     get:
@@ -2121,7 +2121,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1deploymentEvents/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1deploymentEvents/get/x-LWWProcessingSteps
   /approvalRequests:
     summary: approvalRequests
     get:
@@ -2172,7 +2172,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1approvalRequests/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1approvalRequests/get/x-LWWProcessingSteps
   /approvals:
     summary: approvals
     get:
@@ -2223,7 +2223,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1approvals/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1approvals/get/x-LWWProcessingSteps
     post:
       summary: Approve or reject a deployment
       operationId: newApproval
@@ -2277,7 +2277,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1approvals/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1approvals/post/x-LWWProcessingSteps
   /jobRuns:
     summary: jobRuns
     get:
@@ -2334,7 +2334,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1jobRuns/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1jobRuns/get/x-LWWProcessingSteps
   /jobSteps:
     summary: jobSteps
     get:
@@ -2391,7 +2391,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1jobSteps/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1jobSteps/get/x-LWWProcessingSteps
   /spoolFiles:
     summary: spoolFiles
     get:
@@ -2448,7 +2448,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1spoolFiles/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1spoolFiles/get/x-LWWProcessingSteps
   /spoolText/{runID}:
     summary: spoolText
     get:
@@ -2511,7 +2511,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1spoolText~1{runID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1spoolText~1{runID}/get/x-LWWProcessingSteps
   /schedulerTicks:
     summary: schedulerTicks
     post:
@@ -2561,7 +2561,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1schedulerTicks/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1schedulerTicks/post/x-LWWProcessingSteps
   /jobResults:
     summary: jobResults
     post:
@@ -2617,7 +2617,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1jobResults/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1jobResults/post/x-LWWProcessingSteps
   /admin/applications:
     summary: 'Admin: applications'
     get:
@@ -2668,7 +2668,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1applications/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1applications/get/x-LWWProcessingSteps
     post:
       summary: Create an application
       operationId: adminNewApplication
@@ -2722,7 +2722,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1applications/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1applications/post/x-LWWProcessingSteps
   /admin/applications/{appID}:
     summary: 'Admin: applications'
     get:
@@ -2773,7 +2773,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1applications~1{appID}/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1applications~1{appID}/get/x-LWWProcessingSteps
     put:
       summary: Update an application
       operationId: adminUpdateApplication
@@ -2834,7 +2834,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps
     delete:
       summary: Delete an application without deployments
       operationId: adminDeleteApplication
@@ -2889,7 +2889,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1applications~1{appID}/delete/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1applications~1{appID}/delete/x-LWWProcessingSteps
   /admin/environmentControls/{envID}:
     summary: 'Admin: environmentControls'
     put:
@@ -2952,7 +2952,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps
   /admin/deployments:
     summary: 'Admin: deployments'
     get:
@@ -3021,7 +3021,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1deployments/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1deployments/get/x-LWWProcessingSteps
   /admin/stuckRuns/{runID}:
     summary: 'Admin: stuckRuns'
     post:
@@ -3078,7 +3078,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1stuckRuns~1{runID}/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1stuckRuns~1{runID}/post/x-LWWProcessingSteps
   /admin/refTables:
     summary: 'Admin: refTables'
     get:
@@ -3135,7 +3135,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1refTables/get/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1refTables/get/x-LWWProcessingSteps
     post:
       summary: Create a reference entry
       operationId: adminNewRefTable
@@ -3189,7 +3189,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1refTables/post/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1refTables/post/x-LWWProcessingSteps
   /admin/refTables/{tableID}:
     summary: 'Admin: refTables'
     put:
@@ -3258,7 +3258,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps
     delete:
       summary: Delete a reference entry not in use
       operationId: adminDeleteRefTable
@@ -3319,7 +3319,7 @@ paths:
         default:
           description: Unexpected error
       x-LWWProcessingSteps:
-        $ref: lwd_2_1.0.0.yaml/paths/~1admin~1refTables~1{tableID}/delete/x-LWWProcessingSteps
+        $ref: lwd_2_1.0.0.yaml#/paths/~1admin~1refTables~1{tableID}/delete/x-LWWProcessingSteps
 components:
   securitySchemes:
     bearerAuth:

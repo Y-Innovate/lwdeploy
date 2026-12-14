@@ -10,6 +10,8 @@ paths:
           size: 1136
       - ParseRequestJSON:
           name: LWWADPLI_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewAccessTokenRequest
       - Mapping:
           combinations:
           - fromName: username
@@ -34,7 +36,7 @@ paths:
       - CreateObject:
           name: LWWADPLI_RET
           properties:
-            $ref: lwd_1.0.0.yaml/components/schemas/TokenResponse/properties
+            $ref: lwd_1.0.0.yaml#/components/schemas/TokenResponse/properties
       - Mapping:
           combinations:
           - fromName: TOKEN
@@ -79,7 +81,7 @@ paths:
           - CreateObject:
               name: LWDC302_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetCurrentUserResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetCurrentUserResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1me/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -123,7 +125,7 @@ paths:
           - CreateObject:
               name: LWDC302_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1me/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -152,6 +154,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM002/fields'
       - ParseRequestJSON:
           name: LWDC002U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateCurrentUserRequest
       - Mapping:
           from:
             $ref: '#/paths/~1me/put/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -193,7 +197,7 @@ paths:
           - CreateObject:
               name: LWDC002U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/UpdateCurrentUserResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/UpdateCurrentUserResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1me/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -237,7 +241,7 @@ paths:
           - CreateObject:
               name: LWDC002U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1me/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -261,7 +265,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1applications/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1applications/get/parameters
       - AllocateIOArea:
           name: LLWDM204
           initWith: 0x00
@@ -301,7 +305,7 @@ paths:
           - CreateObject:
               name: LWDC204_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListApplicationsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListApplicationsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1applications/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -346,7 +350,7 @@ paths:
           - CreateObject:
               name: LWDC204_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1applications/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -370,7 +374,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1admin~1applications/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1admin~1applications/get/parameters
       - AllocateIOArea:
           name: LLWDM204
           initWith: 0x00
@@ -413,7 +417,7 @@ paths:
           - CreateObject:
               name: LWDC204A_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminListApplicationsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminListApplicationsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -455,7 +459,7 @@ paths:
           - CreateObject:
               name: LWDC204A_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -484,6 +488,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM004/fields'
       - ParseRequestJSON:
           name: LWDC004C_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewApplicationRequest
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -532,7 +538,7 @@ paths:
           - CreateObject:
               name: LWDC004C_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminNewApplicationResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewApplicationResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -585,7 +591,7 @@ paths:
           - CreateObject:
               name: LWDC004C_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -649,7 +655,7 @@ paths:
           - CreateObject:
               name: LWDC004R_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminGetApplicationResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminGetApplicationResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications~1{appID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -702,7 +708,7 @@ paths:
           - CreateObject:
               name: LWDC004R_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications~1{appID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -744,6 +750,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC004U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateApplicationRequest
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -789,7 +797,7 @@ paths:
           - CreateObject:
               name: LWDC004U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminUpdateApplicationResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateApplicationResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -842,7 +850,7 @@ paths:
           - CreateObject:
               name: LWDC004U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -905,7 +913,7 @@ paths:
           - CreateObject:
               name: LWDC004D_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications~1{appID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -928,7 +936,7 @@ paths:
           - CreateObject:
               name: LWDC004D_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1applications~1{appID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -992,7 +1000,7 @@ paths:
           - CreateObject:
               name: LWDC006R_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetEnvironmentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetEnvironmentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments~1{envID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1090,7 +1098,7 @@ paths:
           - CreateObject:
               name: LWDC006R_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments~1{envID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1132,6 +1140,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC006U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateEnvironmentRequest
       - Mapping:
           from:
             $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -1179,7 +1189,7 @@ paths:
           - CreateObject:
               name: LWDC006U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/UpdateEnvironmentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/UpdateEnvironmentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1277,7 +1287,7 @@ paths:
           - CreateObject:
               name: LWDC006U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1340,7 +1350,7 @@ paths:
           - CreateObject:
               name: LWDC006D_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments~1{envID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1363,7 +1373,7 @@ paths:
           - CreateObject:
               name: LWDC006D_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments~1{envID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1406,6 +1416,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC006K_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateEnvironmentControlsRequest
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -1458,7 +1470,7 @@ paths:
           - CreateObject:
               name: LWDC006K_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminUpdateEnvironmentControlsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateEnvironmentControlsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1556,7 +1568,7 @@ paths:
           - CreateObject:
               name: LWDC006K_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1586,6 +1598,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM006/fields'
       - ParseRequestJSON:
           name: LWDC006C_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewEnvironmentRequest
       - Mapping:
           from:
             $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -1639,7 +1653,7 @@ paths:
           - CreateObject:
               name: LWDC006C_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewEnvironmentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewEnvironmentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1737,7 +1751,7 @@ paths:
           - CreateObject:
               name: LWDC006C_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1760,7 +1774,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1environments/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1environments/get/parameters
       - AllocateIOArea:
           name: LLWDM206
           initWith: 0x00
@@ -1799,7 +1813,7 @@ paths:
           - CreateObject:
               name: LWDC206_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListEnvironmentsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListEnvironmentsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -1871,7 +1885,7 @@ paths:
           - CreateObject:
               name: LWDC206_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1environments/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -1935,7 +1949,7 @@ paths:
           - CreateObject:
               name: LWDC005R_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetVersionResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetVersionResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions~1{versionID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -1994,7 +2008,7 @@ paths:
           - CreateObject:
               name: LWDC005R_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions~1{versionID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2036,6 +2050,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC005U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVersionRequest
       - Mapping:
           from:
             $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -2078,7 +2094,7 @@ paths:
           - CreateObject:
               name: LWDC005U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/UpdateVersionResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVersionResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2137,7 +2153,7 @@ paths:
           - CreateObject:
               name: LWDC005U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2200,7 +2216,7 @@ paths:
           - CreateObject:
               name: LWDC005D_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions~1{versionID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2223,7 +2239,7 @@ paths:
           - CreateObject:
               name: LWDC005D_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions~1{versionID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2287,7 +2303,7 @@ paths:
           - CreateObject:
               name: LWDC005T_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/RetireVersionResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/RetireVersionResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versionRetirements~1{versionID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2346,7 +2362,7 @@ paths:
           - CreateObject:
               name: LWDC005T_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versionRetirements~1{versionID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2370,7 +2386,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1variables/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1variables/get/parameters
       - AllocateIOArea:
           name: LLWDM207
           initWith: 0x00
@@ -2421,7 +2437,7 @@ paths:
           - CreateObject:
               name: LWDC207_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListVariablesResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListVariablesResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -2481,7 +2497,7 @@ paths:
           - CreateObject:
               name: LWDC207_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -2510,6 +2526,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM007/fields'
       - ParseRequestJSON:
           name: LWDC007C_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewVariableRequest
       - Mapping:
           from:
             $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -2564,7 +2582,7 @@ paths:
           - CreateObject:
               name: LWDC007C_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewVariableResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewVariableResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2620,7 +2638,7 @@ paths:
           - CreateObject:
               name: LWDC007C_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2663,6 +2681,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC007U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVariableRequest
       - Mapping:
           from:
             $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -2703,7 +2723,7 @@ paths:
           - CreateObject:
               name: LWDC007U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/UpdateVariableResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVariableResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2759,7 +2779,7 @@ paths:
           - CreateObject:
               name: LWDC007U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2822,7 +2842,7 @@ paths:
           - CreateObject:
               name: LWDC007D_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables~1{varID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2845,7 +2865,7 @@ paths:
           - CreateObject:
               name: LWDC007D_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1variables~1{varID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -2869,7 +2889,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1templates/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1templates/get/parameters
       - AllocateIOArea:
           name: LLWDM208
           initWith: 0x00
@@ -2908,7 +2928,7 @@ paths:
           - CreateObject:
               name: LWDC208_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListTemplatesResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListTemplatesResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -2956,7 +2976,7 @@ paths:
           - CreateObject:
               name: LWDC208_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -2985,6 +3005,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM008/fields'
       - ParseRequestJSON:
           name: LWDC008C_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewTemplateRequest
       - Mapping:
           from:
             $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -3031,7 +3053,7 @@ paths:
           - CreateObject:
               name: LWDC008C_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewTemplateResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewTemplateResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3087,7 +3109,7 @@ paths:
           - CreateObject:
               name: LWDC008C_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3151,7 +3173,7 @@ paths:
           - CreateObject:
               name: LWDC008R_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetTemplateResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetTemplateResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates~1{templateID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3207,7 +3229,7 @@ paths:
           - CreateObject:
               name: LWDC008R_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates~1{templateID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3249,6 +3271,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC008U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateTemplateRequest
       - Mapping:
           from:
             $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -3289,7 +3313,7 @@ paths:
           - CreateObject:
               name: LWDC008U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/UpdateTemplateResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/UpdateTemplateResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3345,7 +3369,7 @@ paths:
           - CreateObject:
               name: LWDC008U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3408,7 +3432,7 @@ paths:
           - CreateObject:
               name: LWDC008D_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates~1{templateID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3431,7 +3455,7 @@ paths:
           - CreateObject:
               name: LWDC008D_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templates~1{templateID}/delete/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3455,7 +3479,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1templateRevisions/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1templateRevisions/get/parameters
       - AllocateIOArea:
           name: LLWDM209
           initWith: 0x00
@@ -3498,7 +3522,7 @@ paths:
           - CreateObject:
               name: LWDC209_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListTemplateRevisionsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListTemplateRevisionsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templateRevisions/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -3540,7 +3564,7 @@ paths:
           - CreateObject:
               name: LWDC209_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templateRevisions/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -3564,7 +3588,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1templateJcl~1{templateID}/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1templateJcl~1{templateID}/get/parameters
       - AllocateIOArea:
           name: LLWDM310
           initWith: 0x00
@@ -3614,7 +3638,7 @@ paths:
           - CreateObject:
               name: LWDC310_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetTemplateJclResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetTemplateJclResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templateJcl~1{templateID}/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -3649,7 +3673,7 @@ paths:
           - CreateObject:
               name: LWDC310_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templateJcl~1{templateID}/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -3708,7 +3732,7 @@ paths:
           - CreateObject:
               name: LWDC410_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewTemplateJclResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewTemplateJclResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templateJcl~1{templateID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3743,7 +3767,7 @@ paths:
           - CreateObject:
               name: LWDC410_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1templateJcl~1{templateID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3767,7 +3791,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1admin~1refTables/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1admin~1refTables/get/parameters
       - AllocateIOArea:
           name: LLWDM201
           initWith: 0x00
@@ -3810,7 +3834,7 @@ paths:
           - CreateObject:
               name: LWDC201_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminListRefTablesResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminListRefTablesResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -3858,7 +3882,7 @@ paths:
           - CreateObject:
               name: LWDC201_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -3887,6 +3911,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM001/fields'
       - ParseRequestJSON:
           name: LWDC001C_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewRefTableRequest
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -3929,7 +3955,7 @@ paths:
           - CreateObject:
               name: LWDC001C_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminNewRefTableResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewRefTableResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3973,7 +3999,7 @@ paths:
           - CreateObject:
               name: LWDC001C_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -3997,7 +4023,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1admin~1refTables~1{tableID}/put/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1admin~1refTables~1{tableID}/put/parameters
       - AllocateIOArea:
           name: LLWDM001
           initWith: 0x00
@@ -4028,6 +4054,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC001U_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateRefTableRequest
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/5/ParseRequestJSON'
@@ -4061,7 +4089,7 @@ paths:
           - CreateObject:
               name: LWDC001U_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminUpdateRefTableResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateRefTableResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -4105,7 +4133,7 @@ paths:
           - CreateObject:
               name: LWDC001U_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -4128,7 +4156,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1admin~1refTables~1{tableID}/delete/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1admin~1refTables~1{tableID}/delete/parameters
       - AllocateIOArea:
           name: LLWDM001
           initWith: 0x00
@@ -4180,7 +4208,7 @@ paths:
           - CreateObject:
               name: LWDC001D_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables~1{tableID}/delete/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -4203,7 +4231,7 @@ paths:
           - CreateObject:
               name: LWDC001D_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1refTables~1{tableID}/delete/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -4264,7 +4292,7 @@ paths:
           - CreateObject:
               name: LWDC514_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminMarkRunStuckResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminMarkRunStuckResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1stuckRuns~1{runID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4302,7 +4330,7 @@ paths:
           - CreateObject:
               name: LWDC514_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1stuckRuns~1{runID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4363,7 +4391,7 @@ paths:
           - CreateObject:
               name: LWDC304_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetApplicationResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetApplicationResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1applications~1{appID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4425,7 +4453,7 @@ paths:
           - CreateObject:
               name: LWDC304_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1applications~1{appID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4449,7 +4477,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1versions/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1versions/get/parameters
       - AllocateIOArea:
           name: LLWDM205
           initWith: 0x00
@@ -4496,7 +4524,7 @@ paths:
           - CreateObject:
               name: LWDC205_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListVersionsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListVersionsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -4547,7 +4575,7 @@ paths:
           - CreateObject:
               name: LWDC205_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -4576,6 +4604,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM405/fields'
       - ParseRequestJSON:
           name: LWDC405_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewVersionRequest
       - Mapping:
           from:
             $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -4621,7 +4651,7 @@ paths:
           - CreateObject:
               name: LWDC405_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewVersionResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewVersionResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4680,7 +4710,7 @@ paths:
           - CreateObject:
               name: LWDC405_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4710,6 +4740,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM411/fields'
       - ParseRequestJSON:
           name: LWDC411_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewDeploymentRequest
       - Mapping:
           from:
             $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -4756,7 +4788,7 @@ paths:
           - CreateObject:
               name: LWDC411_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewDeploymentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewDeploymentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4851,7 +4883,7 @@ paths:
           - CreateObject:
               name: LWDC411_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -4874,7 +4906,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1deployments/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1deployments/get/parameters
       - AllocateIOArea:
           name: LLWDM211
           initWith: 0x00
@@ -4950,7 +4982,7 @@ paths:
           - CreateObject:
               name: LWDC211_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListDeploymentsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListDeploymentsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deployments/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5013,7 +5045,7 @@ paths:
           - CreateObject:
               name: LWDC211_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deployments/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5037,7 +5069,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1admin~1deployments/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1admin~1deployments/get/parameters
       - AllocateIOArea:
           name: LLWDM211
           initWith: 0x00
@@ -5092,7 +5124,7 @@ paths:
           - CreateObject:
               name: LWDC211A_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/AdminListDeploymentsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/AdminListDeploymentsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1deployments/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5155,7 +5187,7 @@ paths:
           - CreateObject:
               name: LWDC211A_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1admin~1deployments/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5216,7 +5248,7 @@ paths:
           - CreateObject:
               name: LWDC311_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetDeploymentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetDeploymentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deployments~1{deplID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5311,7 +5343,7 @@ paths:
           - CreateObject:
               name: LWDC311_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deployments~1{deplID}/get/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5354,6 +5386,8 @@ paths:
             toName: DEPLACTION
       - ParseRequestJSON:
           name: LWDC511C_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/CancelDeploymentRequest
       - Mapping:
           from:
             $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -5387,7 +5421,7 @@ paths:
           - CreateObject:
               name: LWDC511C_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/CancelDeploymentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/CancelDeploymentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5416,7 +5450,7 @@ paths:
           - CreateObject:
               name: LWDC511C_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5459,6 +5493,8 @@ paths:
             toName: DEPLACTION
       - ParseRequestJSON:
           name: LWDC511T_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/RetryDeploymentRequest
       - Mapping:
           from:
             $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -5492,7 +5528,7 @@ paths:
           - CreateObject:
               name: LWDC511T_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/RetryDeploymentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/RetryDeploymentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5521,7 +5557,7 @@ paths:
           - CreateObject:
               name: LWDC511T_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5564,6 +5600,8 @@ paths:
             toName: DEPLACTION
       - ParseRequestJSON:
           name: LWDC511K_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/ContinueDeploymentRequest
       - Mapping:
           from:
             $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -5597,7 +5635,7 @@ paths:
           - CreateObject:
               name: LWDC511K_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ContinueDeploymentResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ContinueDeploymentResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5626,7 +5664,7 @@ paths:
           - CreateObject:
               name: LWDC511K_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -5650,7 +5688,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1deploymentJobs/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1deploymentJobs/get/parameters
       - AllocateIOArea:
           name: LLWDM212
           initWith: 0x00
@@ -5689,7 +5727,7 @@ paths:
           - CreateObject:
               name: LWDC212_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListDeploymentJobsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListDeploymentJobsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deploymentJobs/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5755,7 +5793,7 @@ paths:
           - CreateObject:
               name: LWDC212_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deploymentJobs/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5779,7 +5817,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1deploymentJcl~1{deplID}/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1deploymentJcl~1{deplID}/get/parameters
       - AllocateIOArea:
           name: LLWDM313
           initWith: 0x00
@@ -5828,7 +5866,7 @@ paths:
           - CreateObject:
               name: LWDC313_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetDeploymentJclResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetDeploymentJclResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deploymentJcl~1{deplID}/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5863,7 +5901,7 @@ paths:
           - CreateObject:
               name: LWDC313_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deploymentJcl~1{deplID}/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5887,7 +5925,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1deploymentEvents/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1deploymentEvents/get/parameters
       - AllocateIOArea:
           name: LLWDM219
           initWith: 0x00
@@ -5930,7 +5968,7 @@ paths:
           - CreateObject:
               name: LWDC219_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListDeploymentEventsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListDeploymentEventsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deploymentEvents/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5975,7 +6013,7 @@ paths:
           - CreateObject:
               name: LWDC219_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1deploymentEvents/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -5999,7 +6037,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1approvalRequests/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1approvalRequests/get/parameters
       - AllocateIOArea:
           name: LLWDM290
           initWith: 0x00
@@ -6039,7 +6077,7 @@ paths:
           - CreateObject:
               name: LWDC290_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListApprovalRequestsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListApprovalRequestsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1approvalRequests/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6105,7 +6143,7 @@ paths:
           - CreateObject:
               name: LWDC290_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1approvalRequests/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6129,7 +6167,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1approvals/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1approvals/get/parameters
       - AllocateIOArea:
           name: LLWDM218
           initWith: 0x00
@@ -6168,7 +6206,7 @@ paths:
           - CreateObject:
               name: LWDC218_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListApprovalsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListApprovalsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1approvals/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6207,7 +6245,7 @@ paths:
           - CreateObject:
               name: LWDC218_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1approvals/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6236,6 +6274,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM418/fields'
       - ParseRequestJSON:
           name: LWDC418_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewApprovalRequest
       - Mapping:
           from:
             $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -6275,7 +6315,7 @@ paths:
           - CreateObject:
               name: LWDC418_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewApprovalResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewApprovalResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -6310,7 +6350,7 @@ paths:
           - CreateObject:
               name: LWDC418_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -6334,7 +6374,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1jobRuns/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1jobRuns/get/parameters
       - AllocateIOArea:
           name: LLWDM214
           initWith: 0x00
@@ -6376,7 +6416,7 @@ paths:
           - CreateObject:
               name: LWDC214_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListJobRunsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListJobRunsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1jobRuns/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6439,7 +6479,7 @@ paths:
           - CreateObject:
               name: LWDC214_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1jobRuns/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6463,7 +6503,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1jobSteps/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1jobSteps/get/parameters
       - AllocateIOArea:
           name: LLWDM215
           initWith: 0x00
@@ -6506,7 +6546,7 @@ paths:
           - CreateObject:
               name: LWDC215_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListJobStepsResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListJobStepsResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1jobSteps/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6554,7 +6594,7 @@ paths:
           - CreateObject:
               name: LWDC215_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1jobSteps/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6578,7 +6618,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1spoolFiles/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1spoolFiles/get/parameters
       - AllocateIOArea:
           name: LLWDM216
           initWith: 0x00
@@ -6621,7 +6661,7 @@ paths:
           - CreateObject:
               name: LWDC216_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ListSpoolFilesResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ListSpoolFilesResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1spoolFiles/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6666,7 +6706,7 @@ paths:
           - CreateObject:
               name: LWDC216_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1spoolFiles/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6690,7 +6730,7 @@ paths:
       x-LWWProcessingSteps:
       - ServicePathRequestVariables:
           variables:
-            $ref: lwd_1.0.0.yaml/paths/~1spoolText~1{runID}/get/parameters
+            $ref: lwd_1.0.0.yaml#/paths/~1spoolText~1{runID}/get/parameters
       - AllocateIOArea:
           name: LLWDM317
           initWith: 0x00
@@ -6743,7 +6783,7 @@ paths:
           - CreateObject:
               name: LWDC317_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/GetSpoolTextResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/GetSpoolTextResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1spoolText~1{runID}/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6784,7 +6824,7 @@ paths:
           - CreateObject:
               name: LWDC317_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1spoolText~1{runID}/get/x-LWWProcessingSteps/1/AllocateIOArea/fields'
@@ -6835,7 +6875,7 @@ paths:
           - CreateObject:
               name: LWDC930_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewSchedulerTickResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewSchedulerTickResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1schedulerTicks/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -6873,7 +6913,7 @@ paths:
           - CreateObject:
               name: LWDC930_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1schedulerTicks/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -6903,6 +6943,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM916/fields'
       - ParseRequestJSON:
           name: LWDC916_JSNR
+          schema:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewJobResultRequest
       - Mapping:
           from:
             $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -6945,7 +6987,7 @@ paths:
           - CreateObject:
               name: LWDC916_RET_OK
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/NewJobResultResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/NewJobResultResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
@@ -6980,7 +7022,7 @@ paths:
           - CreateObject:
               name: LWDC916_RET_ERR
               properties:
-                $ref: lwd_1.0.0.yaml/components/schemas/ShortResponse/properties
+                $ref: lwd_1.0.0.yaml#/components/schemas/ShortResponse/properties
           - Mapping:
               from:
                 $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'

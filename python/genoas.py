@@ -562,7 +562,7 @@ for o in OPS:
     esc = p.replace("/", "~1")
     if o["oid"] in BUILT or o["p"] == "/token":
         d["x-LWWProcessingSteps"] = {
-            "$ref": f"lwd_2_1.0.0.yaml/paths/{esc}/{o['m']}/x-LWWProcessingSteps"}
+            "$ref": f"lwd_2_1.0.0.yaml#/paths/{esc}/{o['m']}/x-LWWProcessingSteps"}
     paths[p][o["m"]] = d
 
 doc = {

@@ -536,7 +536,7 @@ def esc(p):
     return p.replace("/", "~1")
 
 
-def steps(oid, o, p, m, cb, size, resp_schema):
+def steps(oid, o, p, m, cb, size, resp_schema, req_schema):
     base = f"#/paths/{esc(p)}/{m}/x-LWWProcessingSteps"
     st = []
     q = [i for i in o["inp"] if i[1] == "query"]
@@ -556,7 +556,7 @@ def steps(oid, o, p, m, cb, size, resp_schema):
 
     if q:
         st.append({"ServicePathRequestVariables": {"variables": {
-            "$ref": f"{OAS1}/paths/{esc(p)}/{m}/parameters"}}})
+            "$ref": f"{OAS1}#/paths/{esc(p)}/{m}/parameters"}}})
     alloc = len(st)
     st.append({"AllocateIOArea": {"name": cb, "initWith": "0x00", "size": size,
                                   "fields": {"$ref": f"#/components/x-ioareas/{cb}/fields"}}})
@@ -583,7 +583,9 @@ def steps(oid, o, p, m, cb, size, resp_schema):
                                "to": fields_ref, "combinations": pcomb}})
     if bo:
         n = len(st)
-        st.append({"ParseRequestJSON": {"name": f"{wrapper}{sfx}_JSNR"}})
+        st.append({"ParseRequestJSON": {"name": f"{wrapper}{sfx}_JSNR",
+                                        "schema": {
+            "$ref": f"{OAS1}#/components/schemas/{req_schema}"}}})
         st.append({"Mapping": {"from": {"$ref": f"{base}/{n}/ParseRequestJSON"},
                                "to": fields_ref,
                                "combinations": comb(bo) + (
@@ -621,7 +623,7 @@ def steps(oid, o, p, m, cb, size, resp_schema):
 
     def branch(name, schema, comb_, key):
         return [{"CreateObject": {"name": name, "properties": {
-                    "$ref": f"{OAS1}/components/schemas/{schema}/properties"}}},
+                    "$ref": f"{OAS1}#/components/schemas/{schema}/properties"}}},
                 {"Mapping": {"from": fields_ref,
                              "to": {"$ref": f"{cbase}/{key}/0/CreateObject/properties"},
                              "combinations": comb_}},
@@ -835,6 +837,10 @@ def main():
         ok = str(o.get("ok", 200))
         rs = op["responses"][ok]["content"]["application/json"]["schema"]["$ref"]
         rs = rs.split("/")[-1]
+        # The schema of the JSON body, for ParseRequestJSON
+        rq = op.get("requestBody", {}).get("content", {}).get("application/json")
+        rq = rq and rq["schema"]["$ref"].split("/")[-1]
+        assert rq or not any(i[1] == "body" for i in o["inp"]), oid
         # Every response field must exist in the schema, and the other way round
         props = oas1["components"]["schemas"][rs]["properties"]
         scal, lst = layout(oid, o)
@@ -844,7 +850,7 @@ def main():
         params = {x["name"] for x in op.get("parameters", [])}
         assert {i[0] for i in o["inp"] if i[1] != "body"} == params, (oid, params)
         paths.setdefault(p, {})[m] = {"x-LWWProcessingSteps":
-                                      steps(oid, o, p, m, cb, size, rs)}
+                                      steps(oid, o, p, m, cb, size, rs, rq)}
         ioareas[cb] = {"fields": fields, "copybook": {"name": cb}}
         wtext = wrapper(oid, o, p, m, cb)
         # ... and its wrapper
@@ -869,7 +875,8 @@ def main():
     paths = {"/token": {"post": {"x-LWWProcessingSteps": [
         {"AllocateIOArea": {"fields": {"$ref": "#/components/x-ioareas/LWWADPLI/fields"},
                             "initWith": "0x00", "name": "LWWADPLI", "size": 1136}},
-        {"ParseRequestJSON": {"name": "LWWADPLI_JSNR"}},
+        {"ParseRequestJSON": {"name": "LWWADPLI_JSNR", "schema": {
+            "$ref": f"{OAS1}#/components/schemas/NewAccessTokenRequest"}}},
         {"Mapping": {"combinations": [
             {"fromName": "username", "toName": "USERNAME", "type": "singleFields"},
             {"fromName": "password", "toName": "PASSWORD", "type": "singleFields"}],
@@ -881,7 +888,7 @@ def main():
                            "containerName": "LWW-LINK-PAR-03"}],
                   "passDataWith": "container", "program": "LWWADPLI"}},
         {"CreateObject": {"name": "LWWADPLI_RET", "properties": {
-            "$ref": f"{OAS1}/components/schemas/TokenResponse/properties"}}},
+            "$ref": f"{OAS1}#/components/schemas/TokenResponse/properties"}}},
         {"Mapping": {"combinations": [
             {"fromName": "TOKEN", "toName": "token", "type": "singleFields"}],
             "from": {"$ref": f"{tok}/0/AllocateIOArea/fields"},
