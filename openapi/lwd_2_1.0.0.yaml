@@ -10,8 +10,8 @@ paths:
           size: 1136
       - ParseRequestJSON:
           name: LWWADPLI_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewAccessTokenRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewAccessTokenRequest/properties
       - Mapping:
           combinations:
           - fromName: username
@@ -154,8 +154,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM002/fields'
       - ParseRequestJSON:
           name: LWDC002U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateCurrentUserRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateCurrentUserRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1me/put/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -488,8 +488,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM004/fields'
       - ParseRequestJSON:
           name: LWDC004C_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewApplicationRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewApplicationRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -750,8 +750,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC004U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateApplicationRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateApplicationRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -1140,8 +1140,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC006U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateEnvironmentRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateEnvironmentRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -1416,8 +1416,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC006K_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateEnvironmentControlsRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateEnvironmentControlsRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -1598,8 +1598,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM006/fields'
       - ParseRequestJSON:
           name: LWDC006C_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewEnvironmentRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewEnvironmentRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -2050,8 +2050,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC005U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVersionRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVersionRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -2526,8 +2526,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM007/fields'
       - ParseRequestJSON:
           name: LWDC007C_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewVariableRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewVariableRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -2681,8 +2681,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC007U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVariableRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVariableRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -3005,8 +3005,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM008/fields'
       - ParseRequestJSON:
           name: LWDC008C_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewTemplateRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewTemplateRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -3271,8 +3271,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC008U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateTemplateRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/UpdateTemplateRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -3911,8 +3911,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM001/fields'
       - ParseRequestJSON:
           name: LWDC001C_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewRefTableRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewRefTableRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -4054,8 +4054,8 @@ paths:
             toName: OPCODE
       - ParseRequestJSON:
           name: LWDC001U_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateRefTableRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateRefTableRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/5/ParseRequestJSON'
@@ -4604,8 +4604,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM405/fields'
       - ParseRequestJSON:
           name: LWDC405_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewVersionRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewVersionRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -4740,8 +4740,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM411/fields'
       - ParseRequestJSON:
           name: LWDC411_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewDeploymentRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewDeploymentRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -5386,8 +5386,8 @@ paths:
             toName: DEPLACTION
       - ParseRequestJSON:
           name: LWDC511C_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/CancelDeploymentRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/CancelDeploymentRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -5493,8 +5493,8 @@ paths:
             toName: DEPLACTION
       - ParseRequestJSON:
           name: LWDC511T_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/RetryDeploymentRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/RetryDeploymentRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -5600,8 +5600,8 @@ paths:
             toName: DEPLACTION
       - ParseRequestJSON:
           name: LWDC511K_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/ContinueDeploymentRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/ContinueDeploymentRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
@@ -6274,8 +6274,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM418/fields'
       - ParseRequestJSON:
           name: LWDC418_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewApprovalRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewApprovalRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/1/ParseRequestJSON'
@@ -6943,8 +6943,8 @@ paths:
             $ref: '#/components/x-ioareas/LLWDM916/fields'
       - ParseRequestJSON:
           name: LWDC916_JSNR
-          schema:
-            $ref: lwd_1.0.0.yaml#/components/schemas/NewJobResultRequest
+          schemaProperties:
+            $ref: lwd_1.0.0.yaml#/components/schemas/NewJobResultRequest/properties
       - Mapping:
           from:
             $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/1/ParseRequestJSON'

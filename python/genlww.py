@@ -584,8 +584,8 @@ def steps(oid, o, p, m, cb, size, resp_schema, req_schema):
     if bo:
         n = len(st)
         st.append({"ParseRequestJSON": {"name": f"{wrapper}{sfx}_JSNR",
-                                        "schema": {
-            "$ref": f"{OAS1}#/components/schemas/{req_schema}"}}})
+                                        "schemaProperties": {
+            "$ref": f"{OAS1}#/components/schemas/{req_schema}/properties"}}})
         st.append({"Mapping": {"from": {"$ref": f"{base}/{n}/ParseRequestJSON"},
                                "to": fields_ref,
                                "combinations": comb(bo) + (
@@ -875,8 +875,8 @@ def main():
     paths = {"/token": {"post": {"x-LWWProcessingSteps": [
         {"AllocateIOArea": {"fields": {"$ref": "#/components/x-ioareas/LWWADPLI/fields"},
                             "initWith": "0x00", "name": "LWWADPLI", "size": 1136}},
-        {"ParseRequestJSON": {"name": "LWWADPLI_JSNR", "schema": {
-            "$ref": f"{OAS1}#/components/schemas/NewAccessTokenRequest"}}},
+        {"ParseRequestJSON": {"name": "LWWADPLI_JSNR", "schemaProperties": {
+            "$ref": f"{OAS1}#/components/schemas/NewAccessTokenRequest/properties"}}},
         {"Mapping": {"combinations": [
             {"fromName": "username", "toName": "USERNAME", "type": "singleFields"},
             {"fromName": "password", "toName": "PASSWORD", "type": "singleFields"}],
