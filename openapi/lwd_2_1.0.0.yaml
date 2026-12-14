@@ -21,7 +21,7 @@ paths:
             toName: PASSWORD
             type: singleFields
           from:
-            $ref: '#/paths/~1token/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1token/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1token/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
       - Link:
@@ -158,7 +158,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/UpdateCurrentUserRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1me/put/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1me/put/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1me/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -492,7 +492,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewApplicationRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1admin~1applications/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -754,7 +754,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateApplicationRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1admin~1applications~1{appID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -1144,7 +1144,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/UpdateEnvironmentRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1environments~1{envID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -1420,7 +1420,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateEnvironmentControlsRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1admin~1environmentControls~1{envID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -1602,7 +1602,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewEnvironmentRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1environments/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -2054,7 +2054,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVersionRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1versions~1{versionID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -2530,7 +2530,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewVariableRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1variables/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -2685,7 +2685,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/UpdateVariableRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1variables~1{varID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -3009,7 +3009,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewTemplateRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1templates/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -3275,7 +3275,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/UpdateTemplateRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1templates~1{templateID}/put/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -3915,7 +3915,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/AdminNewRefTableRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1admin~1refTables/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -4058,7 +4058,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/AdminUpdateRefTableRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/5/ParseRequestJSON'
+            $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/5/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1admin~1refTables~1{tableID}/put/x-LWWProcessingSteps/1/AllocateIOArea/fields'
           combinations:
@@ -4608,7 +4608,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewVersionRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1versions/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -4744,7 +4744,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewDeploymentRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1deployments/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -5390,7 +5390,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/CancelDeploymentRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1cancellations~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -5497,7 +5497,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/RetryDeploymentRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1retries~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -5604,7 +5604,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/ContinueDeploymentRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON'
+            $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/3/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1continuations~1{deplID}/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -6278,7 +6278,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewApprovalRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1approvals/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:
@@ -6947,7 +6947,7 @@ paths:
             $ref: lwd_1.0.0.yaml#/components/schemas/NewJobResultRequest/properties
       - Mapping:
           from:
-            $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/1/ParseRequestJSON'
+            $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/1/ParseRequestJSON/schemaProperties'
           to:
             $ref: '#/paths/~1jobResults/post/x-LWWProcessingSteps/0/AllocateIOArea/fields'
           combinations:

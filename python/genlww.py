@@ -586,7 +586,7 @@ def steps(oid, o, p, m, cb, size, resp_schema, req_schema):
         st.append({"ParseRequestJSON": {"name": f"{wrapper}{sfx}_JSNR",
                                         "schemaProperties": {
             "$ref": f"{OAS1}#/components/schemas/{req_schema}/properties"}}})
-        st.append({"Mapping": {"from": {"$ref": f"{base}/{n}/ParseRequestJSON"},
+        st.append({"Mapping": {"from": {"$ref": f"{base}/{n}/ParseRequestJSON/schemaProperties"},
                                "to": fields_ref,
                                "combinations": comb(bo) + (
                                    const if not pa else [])}})
@@ -880,7 +880,7 @@ def main():
         {"Mapping": {"combinations": [
             {"fromName": "username", "toName": "USERNAME", "type": "singleFields"},
             {"fromName": "password", "toName": "PASSWORD", "type": "singleFields"}],
-            "from": {"$ref": f"{tok}/1/ParseRequestJSON"},
+            "from": {"$ref": f"{tok}/1/ParseRequestJSON/schemaProperties"},
             "to": {"$ref": f"{tok}/0/AllocateIOArea/fields"}}},
         {"Link": {"in": [{"$ref": f"{tok}/0/AllocateIOArea",
                           "containerName": "LWW-LINK-PAR-03"}],
