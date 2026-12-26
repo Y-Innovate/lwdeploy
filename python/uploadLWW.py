@@ -37,6 +37,7 @@ import re
 import subprocess
 import sys
 import yaml
+from urllib.parse import urlparse
 import lwwApp
 import runtimeTarget
 
@@ -67,6 +68,17 @@ LOGIN_REDIRECT_ID = folder.get("loginRedirectId")
 # Files that live on LWW only and are never deleted by the upload, although
 # LWWAdmin/ doesn't have them: paths without a leading / are in the folder
 KEEP_ON_LWW = {k if k.startswith("/") else f"/{FOLDER_NAME}/{k}" for k in app["keep"]}
+
+# The hostname of the target, without scheme and port
+HOSTNAME = urlparse(target["host"]).hostname
+if not HOSTNAME:
+    sys.exit(f"Can't tell the hostname of target {target['name']} from host {target['host']}")
+
+# The host the application is served on: every folder sent to
+# /LWWAPI/Admin/folders carries it in the field hostname
+APP_HOST = target.get("appHost")
+if not APP_HOST:
+    sys.exit(f"Target {target['name']} has no appHost in runtimeTargets.yaml")
 
 dir = str(runtimeTarget.scriptDir.parent / app["sourceDir"])
 
@@ -140,6 +152,7 @@ def folderData(someDir, id, parentId, custom):
     data['folderName'] = os.path.basename(someDir)
     data['path'] = lwwPath(someDir)
     data['custom'] = custom
+    data['hostname'] = APP_HOST
 
     applyOverrides(data, someDir, 'newFolder')
 
@@ -419,6 +432,7 @@ elif respget.status_code == 404:
     data['path'] = f"/{FOLDER_NAME}"
     data['generateId'] = "N"
     data['defaultTran'] = FOLDER_TRAN
+    data['hostname'] = APP_HOST
 
     resppost = MyRequests.post("/LWWAPI/Admin/folders", data)
     checkResponse(resppost)
@@ -448,6 +462,7 @@ else:
         data['folderName'] = FOLDER_NAME
         data['path'] = f"/{FOLDER_NAME}"
         data['defaultTran'] = FOLDER_TRAN
+        data['hostname'] = APP_HOST
         if current.get('defaultWebpageId'):
             data['defaultWebpageId'] = current['defaultWebpageId']
         if current.get('loginRedirectWebpageId'):
@@ -485,6 +500,7 @@ if os.path.isfile(os.path.join(dir, "index.html")) and not args.dry_run:
         data['folderName'] = FOLDER_NAME
         data['path'] = f"/{FOLDER_NAME}"
         data['defaultTran'] = FOLDER_TRAN
+        data['hostname'] = APP_HOST
         data['defaultWebpageId'] = DEFAULT_PAGE_ID
         if LOGIN_REDIRECT_ID:
             data['loginRedirectWebpageId'] = LOGIN_REDIRECT_ID

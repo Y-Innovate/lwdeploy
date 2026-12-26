@@ -14,6 +14,7 @@ targets:
     userid: <your_userid>          # optional, asked for when left out
     # tokenPath: /LWWAPI/API/token # default
     remoteOASDir: </path/to/openapi/docs>
+    appHost: <your_app_hostname>   # host the application is served on, sent as hostname of its LWW folders
 
   # Sign in with Microsoft Entra client credentials
   prod:
@@ -22,6 +23,7 @@ targets:
     tokenUrl: https://login.microsoftonline.com/<your_entra_tenantid>/oauth2/v2.0/token
     credsFile: ~/.creds            # JSON with client_id, client_secret, scope, grant_type
     remoteOASDir: </path/to/openapi/docs>
+    appHost: <your_app_hostname>   # host the application is served on, sent as hostname of its LWW folders
     # Files on LWW that uploadLWW.py must never delete, although LWWAdmin/
     # doesn't have them (/lwdeploy/sso_config.json is kept always)
     # keep:
@@ -38,5 +40,6 @@ targets:
   # behind-cloudflare:
   #   host: https://<your_hostname>
   #   auth: password
+  #   appHost: <your_app_hostname>
   #   headers:
   #     Cookie: CF_Authorization=<token>

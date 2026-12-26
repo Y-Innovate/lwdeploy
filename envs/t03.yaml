@@ -223,5 +223,9 @@ BUILDHLQ: '{{USERID}}.LWD'
 VERSION: V1
 BUILDJOBCLASS: A
 BUILDMSGCLASS: A
+# Prefixes of the Language Environment (<LEHLQ>.SCEEMAC, .SCEESAMP,
+# .SCEELKED) and HLASM (<HLASMHLQ>.SASMMAC2) libraries of the build
+LEHLQ: SYS1.CEE
+HLASMHLQ: SYS1.ASM
 # Target libraries of the deploy: <TGTHLQ>.LOAD, .DBRM, .EXEC, .DDL, .JCL
 TGTHLQ: YINCIC.CPSM.{{ENV}}.LWD

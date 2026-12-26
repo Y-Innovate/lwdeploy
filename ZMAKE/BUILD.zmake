@@ -75,10 +75,10 @@ loadtgts    := ${addpdsname $(loadlib),$(asmmems)}+
                ${addpdsname $(loadlib),$(cbldb2mems)}+
                ${addpdsname $(loadlib),$(cblcicsmems)}+
                ${addpdsname $(loadlib),$(cblutilmems)}
-syslib_asm  := SYS1.MACLIB SYS1.CEE.SCEEMAC SYS1.ASM.SASMMAC2+
+syslib_asm  := SYS1.MACLIB $(lehlq).SCEEMAC $(hlasmhlq).SASMMAC2+
                $(cicshlq).CICS.SDFHMAC
-syslib_cbl  := SYS1.CEE.SCEESAMP $(cicshlq).CICS.SDFHCOB $(cpylib)
-syslib_lked := SYS1.CEE.SCEELKED $(cicshlq).CICS.SDFHLOAD+
+syslib_cbl  := $(lehlq).SCEESAMP $(cicshlq).CICS.SDFHCOB $(cpylib)
+syslib_lked := $(lehlq).SCEELKED $(cicshlq).CICS.SDFHLOAD+
                $(db2hlq).SDSNLOAD $(objlib)
 
 #* Group of data set names with specific characteristics

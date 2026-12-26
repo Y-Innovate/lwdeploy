@@ -5,8 +5,8 @@
 # target: a zmake target, default BUILD_ALL; setenv's build function passes
 # $(loadlib)(<member>) to build one program. hlq: the build libraries'
 # prefix, default BUILDHLQ of the environment.
-# The site's values (LWZMHLQ, BUILDHLQ, VERSION, CICSHLQ, DB2HLQ, job
-# classes) come from envs/<env>.yaml and envs/<env>.local.yaml
+# The site's values (LWZMHLQ, BUILDHLQ, VERSION, CICSHLQ, DB2HLQ, LEHLQ,
+# HLASMHLQ, job classes) come from envs/<env>.yaml and envs/<env>.local.yaml
 # (envConfig.py); the environment is --env, else $LWD_ENV, else t01.
 import argparse
 import os
@@ -37,6 +37,8 @@ hlq := {{ hlq }}.{{ version }}
 gitdir := {{ gitdir }}
 cicshlq := {{ cicshlq }}
 db2hlq := {{ db2hlq }}
+lehlq := {{ lehlq }}
+hlasmhlq := {{ hlasmhlq }}
 
 {{ zmake_file }}'''
 
@@ -53,9 +55,10 @@ if len(args.args) > 2:
     parser.error("give at most hlq and target")
 
 values = envConfig.load(args.env)
-lwzmhlq, buildhlq, version, cicshlq, db2hlq, jobclass, msgclass = envConfig.require(
+(lwzmhlq, buildhlq, version, cicshlq, db2hlq, lehlq, hlasmhlq,
+ jobclass, msgclass) = envConfig.require(
     values, "LWZMHLQ", "BUILDHLQ", "VERSION", "CICSHLQ", "DB2HLQ",
-    "BUILDJOBCLASS", "BUILDMSGCLASS")
+    "LEHLQ", "HLASMHLQ", "BUILDJOBCLASS", "BUILDMSGCLASS")
 
 with open("ZMAKE/BUILD.zmake", "r") as file:
     zmake_file = file.read()
@@ -68,6 +71,8 @@ data = {
     "gitdir": os.getcwd(),
     "cicshlq": cicshlq,
     "db2hlq": db2hlq,
+    "lehlq": lehlq,
+    "hlasmhlq": hlasmhlq,
     "lwzmhlq": lwzmhlq,
     "jobclass": jobclass,
     "msgclass": msgclass,
